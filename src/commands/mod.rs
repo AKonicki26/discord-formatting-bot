@@ -1,5 +1,6 @@
 ﻿mod ping;
 pub mod pong;
+mod format_link;
 
 use std::pin::Pin;
 use serenity::all::{CreateCommand};
@@ -33,10 +34,11 @@ impl SlashCommand
 
 pub mod commands {
     use crate::commands::{SlashCommand};
+    use crate::commands::format_link::FORMAT_LINK_COMMAND;
     use crate::commands::ping::PING_COMMAND;
     use crate::commands::pong::PONG_COMMAND;
 
-    pub const SLASH_COMMANDS: &[SlashCommand] = &[PING_COMMAND, PONG_COMMAND];
+    pub const SLASH_COMMANDS: &[SlashCommand] = &[PING_COMMAND, PONG_COMMAND, FORMAT_LINK_COMMAND];
 }
 
 
