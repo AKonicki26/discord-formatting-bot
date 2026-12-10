@@ -1,5 +1,5 @@
 ﻿mod ping;
-pub mod pong;
+mod pong;
 mod format_link;
 
 use std::pin::Pin;
