@@ -13,12 +13,21 @@ struct Handler;
 #[async_trait]
 impl EventHandler for Handler {
     async fn ready(&self, ctx: Context, ready: Ready) {
-        println!("{} is connected", ready.user.name);
+
+        let mut available_commands = Vec::new();
 
         for command in SLASH_COMMANDS {
             if let Err(why) = Command::create_global_command(&ctx.http, command.get_registration()).await {
                 println!("Could not register command {}: {why}", command.get_name())
+            } else {
+                available_commands.push(command.get_name());
             }
+        }
+
+
+        println!("{} is connected with {} commands:", ready.user.name, available_commands.len());
+        for command_name in available_commands {
+            println!("  - {command_name}");
         }
     }
 
@@ -39,11 +48,7 @@ impl EventHandler for Handler {
 async fn main() {
 
     dotenvy::dotenv().ok();
-    println!("Initialized .env");
-
-
     let token = env::var("TOKEN").expect("Expected a TOKEN in the environment variables");
-    println!("Fetched token");
 
     let intents = GatewayIntents::non_privileged();
 
@@ -51,7 +56,6 @@ async fn main() {
         .event_handler(Handler)
         .await
         .expect("Error Creating Client");
-    println!("Created client obj");
 
     println!("Starting bot...");
     if let Err(why) = client.start().await {

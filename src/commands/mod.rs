@@ -1,11 +1,10 @@
 ﻿mod ping;
+pub mod pong;
 
 use std::pin::Pin;
-use std::sync::LazyLock;
 use serenity::all::{CreateCommand};
 use serenity::client::Context;
 use serenity::model::application::CommandInteraction;
-use crate::commands::ping::{callback, register};
 
 
 type CommandFuture = Pin<Box<dyn Future<Output = Result<(), serenity::Error>> + Send>>;
@@ -24,7 +23,7 @@ impl SlashCommand
     }
 
     pub fn get_registration(&self) -> CreateCommand {
-        register()
+        (self.register)()
     }
 
     pub fn get_name(&self) -> &str {
@@ -35,8 +34,9 @@ impl SlashCommand
 pub mod commands {
     use crate::commands::{SlashCommand};
     use crate::commands::ping::PING_COMMAND;
+    use crate::commands::pong::PONG_COMMAND;
 
-    pub const SLASH_COMMANDS: &[SlashCommand] = &[PING_COMMAND];
+    pub const SLASH_COMMANDS: &[SlashCommand] = &[PING_COMMAND, PONG_COMMAND];
 }
 
 

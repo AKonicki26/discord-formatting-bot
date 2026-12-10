@@ -3,7 +3,7 @@ use serenity::client::Context;
 use serenity::Error;
 use crate::commands::{SlashCommand};
 
-const COMMAND_NAME: &str = "ping";
+const COMMAND_NAME: &'static str = "ping";
 
 pub const PING_COMMAND: SlashCommand = SlashCommand {
     name: COMMAND_NAME,
