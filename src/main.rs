@@ -1,4 +1,5 @@
 pub mod commands;
+pub mod link_formatter;
 
 use std::env;
 use dotenvy;
