@@ -40,7 +40,7 @@ pub async fn callback(ctx: Context, interaction: CommandInteraction) -> Result<(
         return Err(Error::Other("No link provided to be able to format"));
     };
 
-    let replaced_link = link_input.replace("https://x.com/", "https://girlcockx.com/");
+    let replaced_link = link_input.replace("https://x.com/", "https://vxtwitter.com/");
 
     let message = CreateInteractionResponseMessage::new().content(std::format!("Formatted Link: {replaced_link}"));
     let response = CreateInteractionResponse::Message(message);
